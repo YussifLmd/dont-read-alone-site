@@ -1,475 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Don't Read Alone — True SHS Stories</title>
-<meta name="description" content="Verified true stories from Senior High Schools across Ghana. Read free, download the full case files.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0c0c0e;
-    --bg-2:#141416;
-    --paper:#efe8d8;
-    --folder:#d9cdac;
-    --folder-dark:#c3b58c;
-    --red:#c31f2d;
-    --red-dark:#8f1620;
-    --yellow:#e8b923;
-    --ink:#1a1712;
-    --muted:#9a978d;
-    --muted-dark:#5a584f;
-    --line:#2a2a2d;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--paper);
-    font-family:'Lora',serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;}
-  .mono{font-family:'Courier Prime',monospace;}
-  .display{font-family:'Anton',sans-serif; text-transform:uppercase; letter-spacing:0.02em;}
-
-  /* subtle grain/noise texture */
-  body::before{
-    content:"";
-    position:fixed; inset:0;
-    pointer-events:none;
-    background-image:radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size:3px 3px;
-    z-index:1;
-  }
-
-  /* ===== NAV ===== */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(12,12,14,0.92);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-wrap{
-    max-width:1160px; margin:0 auto;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 24px;
-  }
-  .brand{display:flex; align-items:center; gap:10px; text-decoration:none;}
-  .brand-mark{
-    width:34px; height:34px; border-radius:50%;
-    background:var(--ink);
-    display:flex; align-items:center; justify-content:center;
-    border:2px solid var(--yellow);
-    color:var(--paper); font-family:'Anton',sans-serif; font-size:13px;
-  }
-  .brand-name{display:flex; flex-direction:column; line-height:1;}
-  .brand-name b{font-family:'Anton',sans-serif; font-size:15px; letter-spacing:0.03em;}
-  .brand-name span{font-family:'Courier Prime',monospace; font-size:10px; color:var(--muted);}
-  nav ul{list-style:none; display:flex; gap:28px; margin:0; padding:0;}
-  nav a{text-decoration:none; font-family:'Courier Prime',monospace; font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); transition:color .15s;}
-  nav a:hover{color:var(--yellow);}
-  .nav-cta{
-    display:none;
-  }
-  @media(min-width:720px){ .nav-cta{display:block;} }
-  .btn-small{
-    font-family:'Courier Prime',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em;
-    border:1px solid var(--red); color:var(--paper); background:transparent;
-    padding:8px 14px; border-radius:2px; text-decoration:none; transition:all .15s;
-  }
-  .btn-small:hover{background:var(--red);}
-
-  /* ===== HERO ===== */
-  .hero{
-    position:relative; z-index:2;
-    max-width:1160px; margin:0 auto;
-    padding:64px 24px 40px;
-    display:grid; grid-template-columns:1fr; gap:32px;
-  }
-  @media(min-width:860px){ .hero{grid-template-columns:1.15fr 0.85fr; align-items:center; padding-top:88px;} }
-
-  .tape{
-    display:inline-block; background:var(--yellow); color:var(--ink);
-    font-family:'Courier Prime',monospace; font-weight:700; font-size:11px;
-    letter-spacing:0.08em; text-transform:uppercase;
-    padding:4px 10px; transform:rotate(-2deg);
-    margin-bottom:18px;
-  }
-  h1.hero-title{
-    font-size:clamp(42px, 7vw, 76px);
-    line-height:0.92;
-    margin:0 0 20px;
-    color:var(--paper);
-  }
-  h1.hero-title em{
-    font-style:normal; color:var(--red);
-    text-decoration:underline;
-    text-decoration-color:var(--yellow);
-    text-decoration-thickness:4px;
-    text-underline-offset:6px;
-  }
-  .hero p.lede{
-    font-size:17px; line-height:1.65; color:#cfcabb;
-    max-width:52ch; margin:0 0 28px;
-  }
-  .hero-actions{display:flex; flex-wrap:wrap; gap:14px;}
-  .btn-primary{
-    font-family:'Courier Prime',monospace; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.05em;
-    background:var(--red); color:var(--paper); border:none;
-    padding:15px 26px; border-radius:2px; text-decoration:none; display:inline-block;
-    box-shadow:4px 4px 0 var(--red-dark);
-    transition:transform .12s, box-shadow .12s;
-  }
-  .btn-primary:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red-dark);}
-  .btn-ghost{
-    font-family:'Courier Prime',monospace; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.05em;
-    background:transparent; color:var(--paper); border:1.5px solid var(--muted-dark);
-    padding:15px 26px; border-radius:2px; text-decoration:none; display:inline-block;
-    transition:border-color .15s, color .15s;
-  }
-  .btn-ghost:hover{border-color:var(--yellow); color:var(--yellow);}
-
-  .stat-row{display:flex; gap:28px; margin-top:34px; flex-wrap:wrap;}
-  .stat b{display:block; font-family:'Anton',sans-serif; font-size:26px; color:var(--yellow);}
-  .stat span{font-family:'Courier Prime',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em;}
-
-  /* hero visual: stacked case file */
-  .case-stack{position:relative; height:340px;}
-  .case-card{
-    position:absolute; width:82%; max-width:320px; left:50%;
-    background:var(--folder); color:var(--ink); border-radius:3px;
-    padding:20px 20px 24px; box-shadow:0 20px 40px rgba(0,0,0,0.5);
-  }
-  .case-card .stamp{
-    position:absolute; top:14px; right:14px;
-    border:2px solid var(--red); color:var(--red);
-    font-family:'Anton',sans-serif; font-size:11px; letter-spacing:0.05em;
-    padding:3px 8px; transform:rotate(8deg); opacity:0.85;
-  }
-  .case-card .k{font-family:'Courier Prime',monospace; font-size:10px; color:var(--muted-dark); text-transform:uppercase; letter-spacing:0.05em;}
-  .case-card h3{font-family:'Anton',sans-serif; font-size:19px; margin:6px 0 10px; line-height:1.05; text-transform:none;}
-  .case-card p{font-size:13px; line-height:1.5; margin:0; color:#3a3628;}
-  .c1{transform:translateX(-58%) rotate(-6deg); top:0; z-index:1; opacity:0.75;}
-  .c2{transform:translateX(-50%) rotate(2deg); top:26px; z-index:2;}
-  .c3{transform:translateX(-44%) rotate(-2deg); top:52px; z-index:3; background:var(--paper);}
-
-  /* ===== SEARCH / FILTER BAR ===== */
-  .filter-bar{
-    max-width:1160px; margin:20px auto 0; padding:0 24px;
-    display:flex; flex-wrap:wrap; gap:12px; align-items:center;
-  }
-  .filter-bar input, .filter-bar select{
-    font-family:'Courier Prime',monospace; font-size:13px;
-    background:var(--bg-2); border:1px solid var(--line); color:var(--paper);
-    padding:11px 14px; border-radius:2px; outline:none;
-  }
-  .filter-bar input{flex:1; min-width:220px;}
-  .filter-bar input:focus, .filter-bar select:focus{border-color:var(--yellow);}
-  .filter-count{font-family:'Courier Prime',monospace; font-size:11px; color:var(--muted); margin-left:auto;}
-
-  /* ===== STORY GRID ===== */
-  section#stories{max-width:1160px; margin:0 auto; padding:44px 24px 20px;}
-  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:26px; border-bottom:1px solid var(--line); padding-bottom:16px;}
-  .section-head h2{font-family:'Anton',sans-serif; font-size:clamp(26px,4vw,36px); margin:0;}
-  .section-head span{font-family:'Courier Prime',monospace; font-size:11px; color:var(--muted); text-transform:uppercase;}
-
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:22px;}
-
-  .folder{
-    background:var(--folder); color:var(--ink); border-radius:3px;
-    position:relative; overflow:hidden;
-    box-shadow:0 10px 24px rgba(0,0,0,0.35);
-    display:flex; flex-direction:column;
-    transition:transform .15s, box-shadow .15s;
-  }
-  .folder:hover{transform:translateY(-4px); box-shadow:0 16px 30px rgba(0,0,0,0.5);}
-  .folder-tab{
-    background:var(--folder-dark); font-family:'Courier Prime',monospace; font-size:10px;
-    letter-spacing:0.06em; text-transform:uppercase; color:#4a4529;
-    padding:7px 16px; display:flex; justify-content:space-between;
-  }
-  .folder-body{padding:18px 18px 20px; flex:1; display:flex; flex-direction:column;}
-  .folder-body .verified{
-    display:inline-flex; align-items:center; gap:6px;
-    font-family:'Courier Prime',monospace; font-size:9.5px; font-weight:700; text-transform:uppercase;
-    color:var(--red-dark); letter-spacing:0.05em; margin-bottom:10px;
-  }
-  .folder-body .verified::before{content:"●"; color:var(--red);}
-  .folder-body h3{
-    font-family:'Anton',sans-serif; text-transform:none; font-size:20px; line-height:1.08;
-    margin:0 0 10px;
-  }
-  .folder-body p.excerpt{font-size:13.5px; line-height:1.55; color:#3f3b2c; margin:0 0 16px; flex:1;}
-  .folder-meta{
-    font-family:'Courier Prime',monospace; font-size:10.5px; color:#6b6650;
-    display:flex; flex-wrap:wrap; gap:8px 12px; margin-bottom:16px; border-top:1px dashed #b9ac81; padding-top:12px;
-  }
-  .dl-btn{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    font-family:'Courier Prime',monospace; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.04em;
-    background:var(--ink); color:var(--paper); border:none; border-radius:2px;
-    padding:12px; cursor:pointer; text-decoration:none; transition:background .15s;
-  }
-  .dl-btn:hover{background:var(--red);}
-  .dl-btn[disabled]{opacity:0.55; cursor:not-allowed;}
-  .dl-btn[disabled]:hover{background:var(--ink);}
-
-  /* ===== AD SLOTS ===== */
-  .ad-slot{
-    max-width:1160px; margin:36px auto; padding:0 24px;
-  }
-  .ad-slot .box{
-    border:1px dashed var(--line); border-radius:4px;
-    padding:22px; text-align:center;
-    font-family:'Courier Prime',monospace; font-size:11px; color:var(--muted-dark);
-    letter-spacing:0.04em; text-transform:uppercase;
-  }
-
-  /* ===== ABOUT / GET FULL BOOKS ===== */
-  section#about{
-    max-width:1160px; margin:60px auto; padding:0 24px;
-    display:grid; grid-template-columns:1fr; gap:28px;
-  }
-  @media(min-width:860px){ section#about{grid-template-columns:1fr 1fr;} }
-  .panel{
-    background:var(--bg-2); border:1px solid var(--line); border-radius:6px; padding:32px;
-  }
-  .panel .tape{margin-bottom:16px;}
-  .panel h2{font-family:'Anton',sans-serif; font-size:26px; margin:0 0 14px;}
-  .panel p{font-size:14.5px; line-height:1.7; color:#c9c4b3; margin:0 0 20px;}
-
-  /* ===== FOOTER ===== */
-  footer{border-top:1px solid var(--line); margin-top:40px;}
-  .footer-wrap{
-    max-width:1160px; margin:0 auto; padding:36px 24px;
-    display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px;
-    font-family:'Courier Prime',monospace; font-size:11px; color:var(--muted);
-  }
-  .footer-wrap a{text-decoration:none; color:var(--muted);}
-  .footer-wrap a:hover{color:var(--yellow);}
-
-  ::selection{background:var(--red); color:var(--paper);}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Don't Read Alone — free story books and true-story content from Ghana. Read stories, download free PDFs, and request what should be posted next.">
+  <meta name="theme-color" content="#0f172a">
+  <title>Don't Read Alone | Free Ghana Stories & Books</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Google AdSense: replace ca-pub-XXXXXXXXXXXXXXXX with your approved publisher ID. -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header>
-  <div class="nav-wrap">
-    <a href="#top" class="brand">
-      <div class="brand-mark">DRA</div>
-      <div class="brand-name">
-        <b>Don't Read Alone</b>
-        <span>@dontreadalone20</span>
-      </div>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Don't Read Alone home">
+      <span class="brand-mark">D</span>
+      <span>Don't Read Alone</span>
     </a>
-    <nav>
-      <ul>
-        <li><a href="#stories">Stories</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="https://www.tiktok.com/@dontreadalone20" target="_blank" rel="noopener">TikTok</a></li>
-      </ul>
+
+    <div class="nav-tools">
+      <label class="language-label" for="languageSelect">🌐</label>
+      <select id="languageSelect" class="language-select" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+      </select>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#stories" data-i18n="navStories">Stories</a>
+      <a href="#books" data-i18n="navBooks">Free Books</a>
+      <a href="#request" data-i18n="navRequest">Request a Story</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a class="nav-cta" href="https://www.tiktok.com/@dontreadalone20" target="_blank" rel="noopener">TikTok ↗</a>
     </nav>
-    <a class="btn-small nav-cta" href="#stories">Get a story</a>
   </div>
 </header>
 
-<main id="top">
-
+<main id="home">
   <section class="hero">
-    <div>
-      <span class="tape">9,464 followers · verified true stories</span>
-      <h1 class="hero-title">Every school<br>has <em>that story</em>.</h1>
-      <p class="lede">True, verified events from Senior High Schools across Ghana — the ones we tell in full on TikTok. Read the case file, download the complete story free, and keep it after the app forgets it.</p>
-      <div class="hero-actions">
-        <a href="#stories" class="btn-primary">Browse the archive</a>
-        <a href="https://www.tiktok.com/@dontreadalone20" target="_blank" rel="noopener" class="btn-ghost">Follow on TikTok</a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">TRUE STORIES • GHANA • FREE READING</p>
+        <h1 data-i18n="heroTitle">Some stories deserve to be <em>remembered.</em></h1>
+        <p class="hero-text" data-i18n="heroText">Read stories inspired by reported events around senior high schools in Ghana, discover free books, and tell us what you want to see next.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#books" data-i18n="browseBooks">Browse free books</a>
+          <a class="btn btn-light" href="#request" data-i18n="requestStory">Request a story</a>
+        </div>
+        <div class="trust-row">
+          <span data-i18n="trustFree">✓ Free downloads</span>
+          <span data-i18n="trustNew">✓ New stories added</span>
+          <span data-i18n="trustRequests">✓ Community requests</span>
+        </div>
       </div>
-      <div class="stat-row">
-        <div class="stat"><b id="statCount">0</b><span>Stories on file</span></div>
-        <div class="stat"><b>9.4K</b><span>Followers</span></div>
-        <div class="stat"><b>298K</b><span>Likes on TikTok</span></div>
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <span class="tag">DON'T READ ALONE</span>
+          <span class="tiny" data-i18n="tiktokCommunity">TikTok community</span>
+        </div>
+        <div class="hero-quote" data-i18n="heroQuote">“Read it. Feel it. Remember it.”</div>
+        <div class="hero-card-bottom">
+          <span>@dontreadalone20</span>
+          <a href="https://www.tiktok.com/@dontreadalone20" target="_blank" rel="noopener" data-i18n="followTikTok">Follow on TikTok ↗</a>
+        </div>
       </div>
     </div>
-    <div class="case-stack">
-      <div class="case-card c1"><span class="k">File 014</span></div>
-      <div class="case-card c2"><span class="stamp">Verified</span><span class="k">Ashanti Region · 2024</span><h3>The Goalkeeper Who Never Came Back</h3><p>He left for town before the match. The team is still waiting.</p></div>
-      <div class="case-card c3"><span class="stamp">Verified</span><span class="k">Eastern Region · 2018</span><h3>Break Time Was Over</h3><p>Mr. Sakyi was on duty. What happened next made the papers.</p></div>
+  </section>
+
+  <div class="container ad-wrap">
+    <div class="ad-label" data-i18n="advertisement">ADVERTISEMENT</div>
+    <div class="ad-slot"><span data-i18n="adPlaceholder">Your advertisement can appear here</span></div>
+  </div>
+
+  <section class="section" id="stories">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="fromTikTok">FROM TIKTOK</p>
+          <h2 data-i18n="recentStories">Recent stories</h2>
+        </div>
+        <a class="text-link" href="https://www.tiktok.com/@dontreadalone20" target="_blank" rel="noopener" data-i18n="seeTikTok">See TikTok ↗</a>
+      </div>
+      <div class="story-grid" id="storyGrid"></div>
     </div>
   </section>
 
-  <div class="filter-bar">
-    <input type="text" id="searchInput" placeholder="Search by title, school, or region...">
-    <select id="regionSelect">
-      <option value="">All regions</option>
-    </select>
-    <span class="filter-count" id="filterCount"></span>
-  </div>
-
-  <section id="stories">
-    <div class="section-head">
-      <h2>The Archive</h2>
-      <span>Tap download for the full PDF</span>
-    </div>
-    <div class="grid" id="storyGrid"></div>
-  </section>
-
-  <div class="ad-slot">
-    <div class="box"><!-- AD SLOT 1 — see comment in JS below for setup notes --> Ad space</div>
-  </div>
-
-  <section id="about">
-    <div class="panel">
-      <span class="tape">How this works</span>
-      <h2>Free to read. Always verified.</h2>
-      <p>Every story here started as a TikTok caption. We turn it into a full case file — the same true, verified event, told in full, with the school and region on record. New files are added every week.</p>
-      <p>Something wrong or want your school's story taken down? Message us on TikTok.</p>
-    </div>
-    <div class="panel">
-      <span class="tape">Want more?</span>
-      <h2>Premium story packs</h2>
-      <p>Looking for full book bundles, early access, or exclusive stories not posted anywhere else? Grab those on our store — this archive stays free.</p>
-      <a href="https://selar.com/m/dontreadalone3" target="_blank" rel="noopener" class="btn-primary">Visit the store</a>
+  <section class="section story-reader-section" id="storyReader">
+    <div class="container">
+      <article class="story-reader">
+        <div class="story-reader-header">
+          <p class="eyebrow" data-i18n="featuredStory">FEATURED STORY</p>
+          <h2 id="readerTitle">What They Found at the Dumpsite at 3AM</h2>
+          <p class="story-subtitle" id="readerSubtitle">Obuasi SHTS • Ashanti Region • August 2026</p>
+        </div>
+        <div class="story-warning" id="readerWarning">
+          <strong data-i18n="importantNote">Important note:</strong>
+          <span data-i18n="warningText">This story describes allegations and events reported in the supplied source. The PDF states that allegations involving the headmaster remained under police investigation and had not been established as fact at the time of reporting.</span>
+        </div>
+        <div class="story-content" id="readerContent"></div>
+        <div class="story-reader-actions">
+          <a class="btn btn-dark" href="assets/books/what-they-found-at-the-dumpsite-at-3am.pdf" download data-i18n="downloadPdf">Download Free PDF ↓</a>
+          <a class="btn btn-light" href="#books" data-i18n="seeFreeBooks">See Free Books</a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <div class="ad-slot">
-    <div class="box"><!-- AD SLOT 2 --> Ad space</div>
+  <div class="container ad-wrap compact">
+    <div class="ad-label" data-i18n="advertisement">ADVERTISEMENT</div>
+    <div class="ad-slot ad-small"><span data-i18n="advertisement">Advertisement</span></div>
   </div>
 
+  <section class="section books-section" id="books">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="freeSection">100% FREE</p>
+          <h2 data-i18n="freeBooks">Free books & PDFs</h2>
+          <p class="muted" data-i18n="freeBooksText">Download and read whenever you want. No paid membership.</p>
+        </div>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+    </div>
+  </section>
+
+  <section class="request-section" id="request">
+    <div class="container request-grid">
+      <div>
+        <p class="eyebrow" data-i18n="yourTurn">YOUR TURN</p>
+        <h2 data-i18n="requestHeading">What should I post next?</h2>
+        <p data-i18n="requestText">Have a school, story, event, or book you want Don't Read Alone to cover? Send a request. The best requests can become the next story.</p>
+        <div class="request-note">
+          <strong data-i18n="tip">Tip:</strong>
+          <span data-i18n="tipText">Be specific. Include the school name, what happened, and any useful date or detail you know.</span>
+        </div>
+      </div>
+      <form class="request-form" id="requestForm">
+        <label data-i18n="yourName">Your name (optional)<input type="text" name="name" placeholder="e.g. Ama"></label>
+        <label data-i18n="yourRequest">Your request<textarea name="request" required placeholder="What would you like me to post or upload next?"></textarea></label>
+        <label data-i18n="schoolTopic">School / topic (optional)<input type="text" name="topic" placeholder="e.g. PRESEC, SHS story, free book"></label>
+        <label data-i18n="emailOptional">Email (optional)<input type="email" name="email" placeholder="If you want a reply"></label>
+        <button class="btn btn-dark" type="submit" data-i18n="sendRequest">Send request</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div>
+        <p class="eyebrow" data-i18n="aboutEyebrow">ABOUT</p>
+        <h2 data-i18n="aboutHeading">Stories for people who love stories.</h2>
+      </div>
+      <div>
+        <p data-i18n="aboutText">Don't Read Alone shares story-based content inspired by reported events and conversations around senior high schools in Ghana. This website gives the TikTok community a place to read, download free PDFs, and request future stories.</p>
+        <p class="muted" data-i18n="privacyText">For accuracy and privacy, sensitive personal details should be removed or anonymized where appropriate. A story being published here does not mean every detail has been independently verified by this website.</p>
+        <a class="btn btn-light" href="https://www.tiktok.com/@dontreadalone20" target="_blank" rel="noopener" data-i18n="visitTikTok">Visit @dontreadalone20</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="footer-wrap">
-    <span>© <span id="year"></span> Don't Read Alone. All stories are shared with names and details adjusted for privacy.</span>
-    <span><a href="https://www.tiktok.com/@dontreadalone20" target="_blank" rel="noopener">@dontreadalone20 on TikTok</a> · <a href="https://selar.com/m/dontreadalone3" target="_blank" rel="noopener">Story store</a></span>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><strong>Don't Read Alone</strong><p data-i18n="footerText">Free stories. Free books. Your next story starts here.</p></div>
+    <div><a href="#stories" data-i18n="navStories">Stories</a><a href="#books" data-i18n="freePdfs">Free PDFs</a><a href="#request" data-i18n="requests">Requests</a></div>
+    <div><a href="https://www.tiktok.com/@dontreadalone20" target="_blank" rel="noopener">TikTok</a><a href="#about" data-i18n="navAbout">About</a><a href="#home" data-i18n="backTop">Back to top ↑</a></div>
   </div>
+  <div class="container footer-bottom">© <span id="year"></span> Don't Read Alone. <span data-i18n="allRights">All rights reserved.</span></div>
 </footer>
-
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
-
-/* ============================================================
-   STORY DATA
-   ------------------------------------------------------------
-   This is the only part you need to touch to add a new story.
-   Copy the block below, fill in your details, and set "file"
-   to the PDF's filename once it's uploaded into /stories/.
-
-   Send Claude (or whoever maintains this site) the PDF + these
-   details and they'll add the block for you.
-   ============================================================ */
-const STORIES = [
-  {
-    title: "The Goalkeeper Who Never Came Back",
-    school: "Dashboard SHS",
-    region: "Ashanti",
-    year: "2024",
-    excerpt: "He left for town before kickoff, promising he'd be back before the final whistle. The team is still waiting for him.",
-    file: null // e.g. "stories/goalkeeper-who-never-came-back.pdf"
-  },
-  {
-    title: "Break Time Was Over",
-    school: "Akwatia Technical Institute",
-    region: "Eastern",
-    year: "2018",
-    excerpt: "Mr. Sakyi was on duty when the bell rang. What the students saw at the gate afterward was never fully explained.",
-    file: null
-  },
-  {
-    title: "What They Found at the Dumpsite at 3AM",
-    school: "Technical School",
-    region: "Ashanti",
-    year: "2025",
-    excerpt: "A verified account from a school where nobody talks about what's behind the workshop block after dark.",
-    file: null
-  },
-  {
-    title: "Stolen",
-    school: "Jema Senior High School",
-    region: "Bono East",
-    year: "2025",
-    excerpt: "It started as a normal Saturday morning. By evening, half the compound knew something had gone missing that couldn't be replaced.",
-    file: null
-  },
-  {
-    title: "It Started as a Normal Saturday Morning",
-    school: "Lawra Senior High School",
-    region: "Upper West",
-    year: "2025",
-    excerpt: "A verified account from Lawra SHS — the kind of morning that changed how the whole school talked about Saturdays.",
-    file: null
-  },
-  {
-    title: "Completed SHS, 2011",
-    school: "Presbyterian SHS",
-    region: "Eastern",
-    year: "2011",
-    excerpt: "Every school day, students of Begoro Presby walk past the same building. Nobody's fully explained why it's still standing empty.",
-    file: null
-  },
-];
-
-/* ============================================================ */
-
-const grid = document.getElementById('storyGrid');
-const searchInput = document.getElementById('searchInput');
-const regionSelect = document.getElementById('regionSelect');
-const filterCount = document.getElementById('filterCount');
-const statCount = document.getElementById('statCount');
-
-statCount.textContent = STORIES.length;
-
-// populate region filter
-[...new Set(STORIES.map(s => s.region))].sort().forEach(r => {
-  const opt = document.createElement('option');
-  opt.value = r; opt.textContent = r;
-  regionSelect.appendChild(opt);
-});
-
-function render() {
-  const q = searchInput.value.trim().toLowerCase();
-  const region = regionSelect.value;
-
-  const filtered = STORIES.filter(s => {
-    const matchesQuery = !q ||
-      s.title.toLowerCase().includes(q) ||
-      s.school.toLowerCase().includes(q) ||
-      s.region.toLowerCase().includes(q);
-    const matchesRegion = !region || s.region === region;
-    return matchesQuery && matchesRegion;
-  });
-
-  filterCount.textContent = `${filtered.length} of ${STORIES.length} shown`;
-
-  grid.innerHTML = filtered.map(s => `
-    <article class="folder">
-      <div class="folder-tab"><span>${s.region}</span><span>${s.year}</span></div>
-      <div class="folder-body">
-        <span class="verified">Verified true story</span>
-        <h3>${s.title}</h3>
-        <p class="excerpt">${s.excerpt}</p>
-        <div class="folder-meta">
-          <span>&#128218; ${s.school}</span>
-        </div>
-        ${s.file
-          ? `<a class="dl-btn" href="${s.file}" download>Download PDF</a>`
-          : `<button class="dl-btn" disabled title="Coming soon">Coming soon</button>`}
-      </div>
-    </article>
-  `).join('');
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `<p class="mono" style="color:#9a978d; grid-column:1/-1;">No stories match that search.</p>`;
-  }
-}
-
-searchInput.addEventListener('input', render);
-regionSelect.addEventListener('change', render);
-render();
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
